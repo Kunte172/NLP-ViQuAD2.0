@@ -4,11 +4,14 @@ Dự án Xử lý Ngôn ngữ Tự nhiên (NLP) xây dựng hệ thống Hỏi �
 
 # Hướng dẫn cài đặt và sử dụng
 
-# 1. Cài đặt môi trường (Local)
-Mở terminal trên VS Code và chạy lệnh sau để cài đặt các thư viện cần thiết:
-\`\`\`bash
-pip install -r requirements.txt
-\`\`\`
+# 1. Cài đặt môi trường ảo
+Mở terminal trên VS Code và chạy file setup.py và cài đặt các thư viện cần thiết:
+
+Set-ExecutionPolicy Unrestricted -Scope CurrentUser
+python -m venv env_nlp
+.\env_nlp\Scripts\activate
+.\env_nlp\Scripts\python.exe -m pip install -r requirements.txt
+
 
 # 2. Huấn luyện mô hình (Google Colab)
 * Tải file `NLP_ViQuAD2.0.ipynb` lên Google Colab.
@@ -19,10 +22,10 @@ pip install -r requirements.txt
 ### 3. Triển khai ứng dụng (Local)
 * Tải các thư mục mô hình đã train từ Google Drive (ví dụ: `mbert-viquad-final`, `vit5-viquad-final`) và đặt vào đường dẫn `models/finetuned/` trong VS Code.
 * Mở terminal và khởi chạy ứng dụng bằng lệnh:
-\`\`\`bash
-streamlit run app/app.py
-\`\`\`
+.\env_nlp\Scripts\streamlit.exe run app/app.py
 
-## 📦 Các mô hình sử dụng
+## Các mô hình sử dụng
 * **mBERT** (Multilingual BERT)
 * **ViT5**
+
+Link github (branch fix): https://github.com/Kunte172/NLP-ViQuAD2.0/tree/fix-dependencies
